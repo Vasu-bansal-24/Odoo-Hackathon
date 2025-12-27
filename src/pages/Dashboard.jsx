@@ -14,7 +14,8 @@ import './Dashboard.css';
 const Dashboard = () => {
     const [searchQuery, setSearchQuery] = useState('');
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [modalType, setModalType] = useState('equipment'); // 'equipment' or 'request'
+    const [modalType, setModalType] = useState('equipment'); // 'equipment', 'request', or 'activity'
+    const [selectedActivity, setSelectedActivity] = useState(null);
     const [statusData, setStatusData] = useState({
         criticalEquipment: { count: 0, subtitle: '(Health < 30%)' },
         technicianLoad: { percentage: '0%', subtitle: '(Assign Carefully)' },
@@ -54,6 +55,12 @@ const Dashboard = () => {
 
     const openModal = (type) => {
         setModalType(type);
+        setIsModalOpen(true);
+    };
+
+    const handleActivityClick = (activity) => {
+        setSelectedActivity(activity);
+        setModalType('activity');
         setIsModalOpen(true);
     };
 
@@ -126,15 +133,22 @@ const Dashboard = () => {
                 {/* Activities Table */}
                 <div className="activities-section">
                     <h2 className="section-title">Maintenance Activities</h2>
-                    <ActivitiesTable searchQuery={searchQuery} />
+                    <ActivitiesTable searchQuery={searchQuery} onActivityClick={handleActivityClick} />
                 </div>
             </div>
 
             {/* Dynamic Modal */}
             <Modal
                 isOpen={isModalOpen}
-                onClose={() => setIsModalOpen(false)}
-                title={modalType === 'equipment' ? 'New Equipment' : 'New Request'}
+                onClose={() => {
+                    setIsModalOpen(false);
+                    setSelectedActivity(null);
+                }}
+                title={
+                    modalType === 'equipment' ? 'New Equipment' :
+                        modalType === 'activity' ? 'Activity Details' :
+                            'New Request'
+                }
                 maxWidth={modalType === 'equipment' ? '1000px' : '800px'}
             >
                 {modalType === 'equipment' ? (
@@ -142,6 +156,96 @@ const Dashboard = () => {
                         onSubmit={handleCreateEquipment}
                         onCancel={() => setIsModalOpen(false)}
                     />
+                ) : modalType === 'activity' ? (
+                    <div style={{ padding: '20px' }}>
+                        <div style={{ marginBottom: '20px' }}>
+                            <h3 style={{ margin: '0 0 8px 0', color: '#111827' }}>{selectedActivity?.subject}</h3>
+                            <p style={{ margin: 0, color: '#6b7280', fontSize: '14px' }}>
+                                {selectedActivity?.description || 'No description provided'}
+                            </p>
+                        </div>
+
+                        <div style={{
+                            display: 'grid',
+                            gridTemplateColumns: 'repeat(2, 1fr)',
+                            gap: '16px',
+                            marginBottom: '20px'
+                        }}>
+                            <div>
+                                <strong style={{ color: '#374151' }}>Status:</strong>
+                                <div style={{
+                                    display: 'inline-block',
+                                    marginLeft: '8px',
+                                    padding: '4px 12px',
+                                    borderRadius: '12px',
+                                    background: '#eff6ff',
+                                    color: '#1e40af',
+                                    fontSize: '12px',
+                                    fontWeight: '600'
+                                }}>
+                                    {selectedActivity?.stage}
+                                </div>
+                            </div>
+                            <div>
+                                <strong style={{ color: '#374151' }}>Priority:</strong>
+                                <span style={{ marginLeft: '8px', color: '#6b7280' }}>
+                                    {selectedActivity?.priority || 'Normal'}
+                                </span>
+                            </div>
+                            <div>
+                                <strong style={{ color: '#374151' }}>Equipment:</strong>
+                                <span style={{ marginLeft: '8px', color: '#6b7280' }}>
+                                    {selectedActivity?.equipment_name || 'N/A'}
+                                </span>
+                            </div>
+                            <div>
+                                <strong style={{ color: '#374151' }}>Technician:</strong>
+                                <span style={{ marginLeft: '8px', color: '#6b7280' }}>
+                                    {selectedActivity?.technician || 'Unassigned'}
+                                </span>
+                            </div>
+                            <div>
+                                <strong style={{ color: '#374151' }}>Scheduled Date:</strong>
+                                <span style={{ marginLeft: '8px', color: '#6b7280' }}>
+                                    {selectedActivity?.scheduled_date ?
+                                        new Date(selectedActivity.scheduled_date).toLocaleDateString() :
+                                        'Not scheduled'}
+                                </span>
+                            </div>
+                            <div>
+                                <strong style={{ color: '#374151' }}>Duration:</strong>
+                                <span style={{ marginLeft: '8px', color: '#6b7280' }}>
+                                    {selectedActivity?.duration_hours ? `${selectedActivity.duration_hours} hours` : 'N/A'}
+                                </span>
+                            </div>
+                            <div>
+                                <strong style={{ color: '#374151' }}>Company:</strong>
+                                <span style={{ marginLeft: '8px', color: '#6b7280' }}>
+                                    {selectedActivity?.company || 'Internal'}
+                                </span>
+                            </div>
+                            <div>
+                                <strong style={{ color: '#374151' }}>Created:</strong>
+                                <span style={{ marginLeft: '8px', color: '#6b7280' }}>
+                                    {selectedActivity?.created_at ?
+                                        new Date(selectedActivity.created_at).toLocaleDateString() :
+                                        'N/A'}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '24px' }}>
+                            <Button
+                                variant="secondary"
+                                onClick={() => {
+                                    setIsModalOpen(false);
+                                    setSelectedActivity(null);
+                                }}
+                            >
+                                Close
+                            </Button>
+                        </div>
+                    </div>
                 ) : (
                     <RequestForm
                         onSubmit={handleCreateRequest}

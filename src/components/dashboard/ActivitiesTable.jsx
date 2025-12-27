@@ -3,7 +3,7 @@ import { supabase } from '../../config/supabase';
 import { getActivities } from '../../services/dataService';
 import './ActivitiesTable.css';
 
-const ActivitiesTable = ({ searchQuery }) => {
+const ActivitiesTable = ({ searchQuery, onActivityClick }) => {
     const [activities, setActivities] = useState([]);
     const [sortConfig, setSortConfig] = useState({ key: null, direction: 'ascending' });
 
@@ -88,7 +88,12 @@ const ActivitiesTable = ({ searchQuery }) => {
                 <tbody>
                     {sortedActivities.length > 0 ? (
                         sortedActivities.map((activity) => (
-                            <tr key={activity.id}>
+                            <tr
+                                key={activity.id}
+                                onClick={() => onActivityClick && onActivityClick(activity)}
+                                style={{ cursor: 'pointer' }}
+                                className="clickable-row"
+                            >
                                 <td className="subject-cell">{activity.subject}</td>
                                 <td>{activity.employee || '-'}</td>
                                 <td>{activity.technician || '-'}</td>
