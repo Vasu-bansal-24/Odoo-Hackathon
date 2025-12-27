@@ -1,0 +1,110 @@
+.status-card {
+    background: var(--bg-card);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 2px solid var(--border-default);
+    transition: all 0.3s ease;
+    animation: fadeIn 0.4s ease-out;
+    position: relative;
+    overflow: hidden;
+}
+
+.status-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--border-default);
+    transition: all 0.3s ease;
+}
+
+.status-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Card Type Variations */
+.status-card-critical {
+    border-color: var(--border-critical);
+}
+
+.status-card-critical::before {
+    background: var(--critical-red);
+}
+
+.status-card-warning {
+    border-color: var(--border-warning);
+}
+
+.status-card-warning::before {
+    background: var(--warning-blue);
+}
+
+.status-card-success {
+    border-color: var(--border-success);
+}
+
+.status-card-success::before {
+    background: var(--success-green);
+}
+
+/* Card Content */
+.status-card-content {
+    position: relative;
+    z-index: 1;
+}
+
+.status-card-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-card-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.status-card-critical .status-card-value {
+    color: var(--critical-red);
+}
+
+.status-card-warning .status-card-value {
+    color: var(--warning-blue);
+}
+
+.status-card-success .status-card-value {
+    color: var(--success-green);
+}
+
+.status-card-subtitle {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.4;
+}
+
+.status-card-icon {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    font-size: 2rem;
+    opacity: 0.3;
+}
+
+@media (max-width: 768px) {
+    .status-card {
+        padding: 1rem;
+    }
+
+    .status-card-value {
+        font-size: 1.5rem;
+    }
+}

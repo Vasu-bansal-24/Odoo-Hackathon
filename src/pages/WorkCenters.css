@@ -1,0 +1,119 @@
+/* Work Centers Page Styles */
+.page-layout {
+    min-height: 100vh;
+    background: var(--bg-primary);
+}
+
+.page-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+.page-header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+}
+
+.title-block {
+    flex: 1;
+}
+
+.page-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.page-subtitle {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+/* Empty State */
+.empty-state {
+    padding: 3rem;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    background: var(--bg-secondary);
+    border-radius: 8px;
+    border: 1px solid var(--border-default);
+}
+
+/* Table Container */
+.table-container {
+    background: var(--bg-secondary);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border-default);
+}
+
+/* Work Centers Table */
+.work-centers-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.work-centers-table thead th {
+    padding: 1rem 1.125rem;
+    text-align: left;
+    font-size: 0.813rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border-default);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.work-centers-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.work-centers-table tbody tr:hover {
+    background: var(--bg-hover);
+}
+
+.work-centers-table td {
+    padding: 1rem 1.125rem;
+    font-size: 0.875rem;
+    border-bottom: 1px solid var(--border-default);
+    color: var(--text-primary);
+}
+
+.work-centers-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Text Styles */
+.primary-cell {
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.muted-cell {
+    color: var(--text-secondary);
+}
+
+/* Numeric Column Alignment */
+.num-column {
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+    .work-centers-table {
+        font-size: 0.813rem;
+    }
+
+    .work-centers-table th,
+    .work-centers-table td {
+        padding: 0.75rem 0.875rem;
+    }
+}

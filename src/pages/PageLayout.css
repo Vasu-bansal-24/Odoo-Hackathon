@@ -1,0 +1,51 @@
+.page-layout {
+    min-height: 100vh;
+    background: var(--bg-primary);
+}
+
+.page-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    animation: fadeIn 0.4s ease-out;
+}
+
+.page-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 2rem;
+}
+
+.placeholder-content {
+    background: var(--bg-card);
+    border-radius: 12px;
+    border: 1px solid var(--border-default);
+    padding: 3rem 2rem;
+    text-align: center;
+}
+
+.placeholder-content p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.placeholder-content p:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 968px) {
+    .page-container {
+        padding: 1.5rem 1rem;
+    }
+
+    .page-title {
+        font-size: 1.5rem;
+    }
+
+    .placeholder-content {
+        padding: 2rem 1.5rem;
+    }
+}

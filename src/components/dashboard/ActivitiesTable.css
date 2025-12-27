@@ -1,0 +1,140 @@
+.activities-table-container {
+    background: var(--bg-card);
+    border-radius: 12px;
+    border: 1px solid var(--border-default);
+    overflow: hidden;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.activities-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.activities-table thead {
+    background: var(--bg-secondary);
+}
+
+.activities-table th {
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--border-default);
+    white-space: nowrap;
+}
+
+.activities-table th.sortable {
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s ease;
+}
+
+.activities-table th.sortable:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.sort-indicator {
+    font-size: 0.625rem;
+    color: var(--warning-blue);
+}
+
+.activities-table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-default);
+    color: var(--text-primary);
+    font-size: 0.875rem;
+}
+
+.activity-row {
+    transition: all 0.2s ease;
+}
+
+.activity-row:hover {
+    background: var(--bg-hover);
+}
+
+.subject-cell {
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+/* Badges */
+.category-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-default);
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.stage-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.stage-new {
+    background: rgba(59, 130, 246, 0.1);
+    color: var(--warning-blue);
+    border: 1px solid var(--warning-blue);
+}
+
+.stage-progress {
+    background: rgba(251, 191, 36, 0.1);
+    color: #fbbf24;
+    border: 1px solid #fbbf24;
+}
+
+.stage-completed {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--success-green);
+    border: 1px solid var(--success-green);
+}
+
+.stage-pending {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--critical-red);
+    border: 1px solid var(--critical-red);
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+
+    .activities-table th,
+    .activities-table td {
+        padding: 0.75rem 0.5rem;
+        font-size: 0.8125rem;
+    }
+
+    .category-badge,
+    .stage-badge {
+        font-size: 0.6875rem;
+        padding: 0.2rem 0.5rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .table-wrapper {
+        overflow-x: scroll;
+    }
+
+    .activities-table {
+        min-width: 800px;
+    }
+}
