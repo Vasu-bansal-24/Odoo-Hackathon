@@ -23,7 +23,7 @@ const Calendar = () => {
                 `)
                 .not('scheduled_date', 'is', null)
                 .order('scheduled_date', { ascending: true });
-            
+
             if (error) throw error;
             setScheduleEvents(data || []);
         } catch (error) {
@@ -55,15 +55,25 @@ const Calendar = () => {
         const lastDay = new Date(year, month + 1, 0);
         const daysInMonth = lastDay.getDate();
         const startingDayOfWeek = firstDay.getDay();
-        
+
         return { daysInMonth, startingDayOfWeek, year, month };
     };
 
+    // Helper function to format local date as YYYY-MM-DD without timezone conversion
+    const formatLocalDate = (date) => {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+    };
+
     const getEventsForDate = (date) => {
-        const dateStr = date.toISOString().split('T')[0];
-        return scheduleEvents.filter(event => 
-            event.scheduled_date === dateStr
-        );
+        const dateStr = formatLocalDate(date);
+        return scheduleEvents.filter(event => {
+            // Extract date part from ISO string (e.g., "2025-12-27T00:00:00+00:00" -> "2025-12-27")
+            const eventDateStr = event.scheduled_date ? event.scheduled_date.split('T')[0] : '';
+            return eventDateStr === dateStr;
+        });
     };
 
     const { daysInMonth, startingDayOfWeek, year, month } = getDaysInMonth(currentDate);
@@ -83,9 +93,9 @@ const Calendar = () => {
 
     const today = new Date();
     const isToday = (day) => {
-        return day === today.getDate() && 
-               month === today.getMonth() && 
-               year === today.getFullYear();
+        return day === today.getDate() &&
+            month === today.getMonth() &&
+            year === today.getFullYear();
     };
 
     return (
@@ -193,11 +203,11 @@ const Calendar = () => {
                                                 style={{
                                                     padding: '4px 6px',
                                                     background: event.priority === 'Critical' ? '#fee2e2' :
-                                                               event.priority === 'High' ? '#fef3c7' :
-                                                               '#dbeafe',
+                                                        event.priority === 'High' ? '#fef3c7' :
+                                                            '#dbeafe',
                                                     color: event.priority === 'Critical' ? '#991b1b' :
-                                                           event.priority === 'High' ? '#92400e' :
-                                                           '#1e40af',
+                                                        event.priority === 'High' ? '#92400e' :
+                                                            '#1e40af',
                                                     borderRadius: '4px',
                                                     fontSize: '11px',
                                                     fontWeight: '500',
@@ -260,11 +270,10 @@ const Calendar = () => {
                                     padding: '16px',
                                     background: '#f9fafb',
                                     borderRadius: '8px',
-                                    borderLeft: `4px solid ${
-                                        event.priority === 'Critical' ? '#ef4444' :
+                                    borderLeft: `4px solid ${event.priority === 'Critical' ? '#ef4444' :
                                         event.priority === 'High' ? '#f59e0b' :
-                                        '#3b82f6'
-                                    }`
+                                            '#3b82f6'
+                                        }`
                                 }}>
                                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
                                         <h4 style={{ margin: 0, fontSize: '16px', fontWeight: '600', color: '#111827' }}>
@@ -274,9 +283,9 @@ const Calendar = () => {
                                             padding: '4px 12px',
                                             borderRadius: '12px',
                                             background: event.priority === 'Critical' ? '#fee2e2' :
-                                                       event.priority === 'High' ? '#fef3c7' : '#dbeafe',
+                                                event.priority === 'High' ? '#fef3c7' : '#dbeafe',
                                             color: event.priority === 'Critical' ? '#991b1b' :
-                                                   event.priority === 'High' ? '#92400e' : '#1e40af',
+                                                event.priority === 'High' ? '#92400e' : '#1e40af',
                                             fontSize: '12px',
                                             fontWeight: '600'
                                         }}>
@@ -317,7 +326,14 @@ const Calendar = () => {
                     </h3>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                         {scheduleEvents
-                            .filter(e => new Date(e.scheduled_date) >= new Date())
+                            .filter(e => {
+                                // Compare dates without time component
+                                const eventDate = new Date(e.scheduled_date);
+                                const today = new Date();
+                                today.setHours(0, 0, 0, 0);
+                                eventDate.setHours(0, 0, 0, 0);
+                                return eventDate >= today;
+                            })
                             .slice(0, 5)
                             .map(event => (
                                 <div key={event.id} style={{
@@ -347,11 +363,17 @@ const Calendar = () => {
                                 </div>
                             ))}
 
-                        {scheduleEvents.filter(e => new Date(e.scheduled_date) >= new Date()).length === 0 && (
-                            <div style={{ textAlign: 'center', padding: '24px', color: '#6b7280' }}>
-                                No upcoming maintenance scheduled
-                            </div>
-                        )}
+                        {scheduleEvents.filter(e => {
+                            const eventDate = new Date(e.scheduled_date);
+                            const today = new Date();
+                            today.setHours(0, 0, 0, 0);
+                            eventDate.setHours(0, 0, 0, 0);
+                            return eventDate >= today;
+                        }).length === 0 && (
+                                <div style={{ textAlign: 'center', padding: '24px', color: '#6b7280' }}>
+                                    No upcoming maintenance scheduled
+                                </div>
+                            )}
                     </div>
                 </div>
             </div>

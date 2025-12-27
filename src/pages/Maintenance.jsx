@@ -254,6 +254,7 @@ const Maintenance = () => {
                                             border: '1px solid #d1d5db',
                                             borderRadius: '6px',
                                             background: 'white',
+                                            color: '#000000',
                                             cursor: 'pointer',
                                             fontSize: '14px'
                                         }}

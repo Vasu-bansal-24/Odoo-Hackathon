@@ -106,6 +106,36 @@
     font-variant-numeric: tabular-nums;
 }
 
+/* Action Buttons */
+.action-btn {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.edit-btn {
+    background: var(--warning-blue);
+    color: white;
+}
+
+.edit-btn:hover {
+    background: var(--warning-blue-dark);
+}
+
+.delete-btn {
+    background: var(--critical-red);
+    color: white;
+}
+
+.delete-btn:hover {
+    background: var(--critical-red-dark);
+}
+
 /* Responsive adjustments */
 @media (max-width: 1024px) {
     .work-centers-table {
@@ -115,5 +145,10 @@
     .work-centers-table th,
     .work-centers-table td {
         padding: 0.75rem 0.875rem;
+    }
+
+    .action-btn {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.688rem;
     }
 }

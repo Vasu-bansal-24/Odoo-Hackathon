@@ -1,0 +1,252 @@
+/* ===== Wrapper ===== */
+.activity-wrapper {
+  background: #f8fafc;
+  color: #0f172a;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 32px;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+/* ===== Header ===== */
+.activity-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.activity-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.activity-title h2 {
+  font-size: 18px;
+  font-weight: 500;
+  color: #0f172a;
+}
+
+/* Badge */
+.badge {
+  background: #e0e7ff;
+  color: #1e3a8a;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ===== Stage Tracker ===== */
+.stage-tracker {
+  display: flex;
+  gap: 10px;
+}
+
+.stage {
+  padding: 6px 12px;
+  font-size: 12px;
+  color: #64748b;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.stage.active {
+  background: #e0e7ff;
+  color: #1e3a8a;
+  border-color: #1e3a8a;
+}
+
+/* ===== Status ===== */
+.status-indicator {
+  margin: 20px 0;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.status-indicator.blue {
+  color: #2563eb;
+}
+
+.status-indicator.red {
+  color: #dc2626;
+}
+
+.status-indicator.green {
+  color: #16a34a;
+}
+
+/* ===== Body ===== */
+.activity-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  margin-top: 24px;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ===== Fields ===== */
+.field {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.value {
+  font-size: 14px;
+  color: #0f172a;
+}
+
+/* ===== Priority (0–10 scale) ===== */
+.priority-scale {
+  position: relative;
+  height: 10px;
+  background: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.priority-fill {
+  height: 100%;
+  background: #1e3a8a;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.priority-value {
+  font-size: 12px;
+  color: #475569;
+  margin-top: 6px;
+}
+
+/* ===== Footer ===== */
+.activity-footer {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.tab {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  color: #334155;
+  padding: 8px 16px;
+  margin-right: 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.tab.active {
+  background: #1e3a8a;
+  color: #ffffff;
+  border-color: #1e3a8a;
+}
+
+/* ===== Main title ===== */
+.activity-main-title {
+  font-size: 22px;          /* slightly bigger */
+  font-weight: 600;
+  color: #0f172a;
+}
+
+/* ===== Priority pill ===== */
+.priority-pill {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  width: fit-content;
+}
+
+/* Priority colors (Odoo-like) */
+.priority-pill.low {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.priority-pill.normal {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.priority-pill.high {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.priority-pill.critical {
+  background: #fee2e2;
+  color: #991b1b;
+}
+/* ===== Test Activity label ===== */
+.activity-title-chip {
+  display: inline-block;
+  background: #000000;        /* solid black block */
+  color: #ffffff;             /* white text */
+  padding: 6px 14px;
+  border-radius: 6px;         /* small rectangle, not pill */
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+/* ===== Top black section ===== */
+.activity-top-section {
+  background: #0b0b0b;              /* deep black block */
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 28px;
+}
+
+/* Override text colors inside black section */
+.activity-top-section h2,
+.activity-top-section .stage,
+.activity-top-section .status-indicator,
+.activity-top-section .badge {
+  color: #ffffff;
+}
+
+/* Stage tweaks for dark background */
+.activity-top-section .stage {
+  background: transparent;
+  border: 1px solid #444;
+  color: #cbd5f5;
+}
+
+.activity-top-section .stage.active {
+  background: #1e3a8a;
+  border-color: #1e3a8a;
+  color: #ffffff;
+}
+
+/* Status colors still respected */
+.activity-top-section .status-indicator.blue {
+  color: #93c5fd;
+}
+
+.activity-top-section .status-indicator.red {
+  color: #fca5a5;
+}
+
+.activity-top-section .status-indicator.green {
+  color: #86efac;
+}

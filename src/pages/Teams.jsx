@@ -4,7 +4,8 @@ import NavBar from '../components/common/NavBar';
 import Button from '../components/common/Button';
 import Modal from '../components/common/Modal';
 import SearchBar from '../components/common/SearchBar';
-import { getTeams } from '../services/dataService';
+import TeamForm from '../components/forms/TeamForm';
+import { getTeams, createTeam } from '../services/dataService';
 import './PageLayout.css';
 import './Teams.css';
 
@@ -13,6 +14,7 @@ const Teams = () => {
     const [technicians, setTechnicians] = useState([]);
     const [selectedTeam, setSelectedTeam] = useState(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const [modalType, setModalType] = useState('view'); // 'view' or 'create'
     const [searchQuery, setSearchQuery] = useState('');
     const [loading, setLoading] = useState(true);
 
@@ -22,7 +24,7 @@ const Teams = () => {
                 getTeams(),
                 supabase.from('technicians').select('*')
             ]);
-            
+
             setTeams(teamsData || []);
             setTechnicians(techData.data || []);
         } catch (error) {
@@ -64,9 +66,26 @@ const Teams = () => {
         return { totalMembers: members.length, activeMembers, avgWorkload };
     };
 
+    const openNewTeamModal = () => {
+        setModalType('create');
+        setSelectedTeam(null);
+        setIsModalOpen(true);
+    };
+
     const viewTeamDetails = (team) => {
+        setModalType('view');
         setSelectedTeam(team);
         setIsModalOpen(true);
+    };
+
+    const handleCreateTeam = async (teamData) => {
+        try {
+            await createTeam(teamData);
+            setIsModalOpen(false);
+            // Data auto-refreshes via Real-time subscription
+        } catch (error) {
+            alert('Error creating team: ' + error.message);
+        }
     };
 
     // Filter teams based on search
@@ -110,10 +129,10 @@ const Teams = () => {
                         </p>
                     </div>
 
-                    <Button 
-                        variant="primary" 
-                        onClick={() => alert('Create team functionality - connect to Supabase insert')}
-                        style={{ 
+                    <Button
+                        variant="primary"
+                        onClick={openNewTeamModal}
+                        style={{
                             background: '#1e3a8a',
                             color: 'white',
                             padding: '9px 16px',
@@ -233,9 +252,9 @@ const Teams = () => {
                                                     transition: 'background 0.15s ease',
                                                     cursor: 'pointer'
                                                 }}
-                                                onMouseEnter={(e) => e.currentTarget.style.background = '#f1f5f9'}
-                                                onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
-                                                onClick={() => viewTeamDetails(team)}>
+                                                    onMouseEnter={(e) => e.currentTarget.style.background = '#f1f5f9'}
+                                                    onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
+                                                    onClick={() => viewTeamDetails(team)}>
                                                     <td style={{
                                                         padding: '16px 18px',
                                                         fontSize: '14px',
@@ -248,8 +267,8 @@ const Teams = () => {
                                                         fontSize: '14px',
                                                         borderBottom: '1px solid #f1f5f9'
                                                     }}>
-                                                        {members.length > 0 
-                                                            ? members.map(m => m.name).join(', ') 
+                                                        {members.length > 0
+                                                            ? members.map(m => m.name).join(', ')
                                                             : <span style={{ color: '#64748b' }}>No members</span>
                                                         }
                                                     </td>
@@ -368,17 +387,26 @@ const Teams = () => {
                 )}
             </div>
 
-            {/* Team Details Modal */}
-            {selectedTeam && (
-                <Modal
-                    isOpen={isModalOpen}
-                    onClose={() => {
-                        setIsModalOpen(false);
-                        setSelectedTeam(null);
-                    }}
-                    title={selectedTeam.name}
-                    maxWidth="800px"
-                >
+            {/* Team Modal - Create or View */}
+            <Modal
+                isOpen={isModalOpen}
+                onClose={() => {
+                    setIsModalOpen(false);
+                    setSelectedTeam(null);
+                    setModalType('view');
+                }}
+                title={modalType === 'create' ? 'New Team' : selectedTeam?.name}
+                maxWidth="600px"
+            >
+                {modalType === 'create' ? (
+                    <TeamForm
+                        onSubmit={handleCreateTeam}
+                        onCancel={() => {
+                            setIsModalOpen(false);
+                            setModalType('view');
+                        }}
+                    />
+                ) : selectedTeam && (
                     <div style={{ padding: '8px' }}>
                         <p style={{ color: '#6b7280', marginBottom: '24px', fontSize: '14px' }}>
                             {selectedTeam.description || 'No description available'}
@@ -469,8 +497,8 @@ const Teams = () => {
                             </Button>
                         </div>
                     </div>
-                </Modal>
-            )}
+                )}
+            </Modal>
         </div>
     );
 };
